@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pankaj Kumar - Professional Video Editor Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f4f4f4;
+        }
+
+        /* HERO SECTION - यहाँ अपना नाम और tagline change करें */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 10px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: #2c3e50;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 0 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #667eea;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* SECTIONS */
+        section {
+            background: white;
+            margin: 40px auto;
+            padding: 60px 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #2c3e50;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        section h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        /* SKILLS GRID - यहाँ अपने skills add/edit करें */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .skill-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .skill-card ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .skill-card ul li {
+            padding: 8px 0;
+            color: #555;
+        }
+
+        .skill-card ul li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        /* EXPERIENCE TIMELINE */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline-item {
+            padding: 20px 40px;
+            position: relative;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .timeline-item h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item .duration {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* PROJECTS GRID - यहाँ अपने YouTube channels की details डालें */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .project-link {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        /* AI TOOLS SECTION */
+        .ai-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .ai-tool-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* CONTACT FORM - यहाँ अपना email और contact details डालें */
+        .contact-form {
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #667eea;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            section {
+                padding: 40px 20px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION - अपना नाम और introduction यहाँ edit करें -->
+    <div class="hero">
+        <h1>Pankaj Kumar</h1>
+        <p>Professional Video Editor & Content Creator</p>
+        <p style="font-size: 1.2rem;">Crafting Engaging Visual Stories with AI & Creative Excellence</p>
+        <div class="hero-buttons">
+            <a href="#contact" class="btn">Hire Me</a>
+            <a href="#projects" class="btn btn-secondary">View Work</a>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#ai-tools">AI Tools</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- ABOUT SECTION - अपने बारे में यहाँ लिखें -->
+        <section id="about">
+            <h2>About Me</h2>
+            <p style="text-align: center; font-size: 1.2rem; line-height: 1.8; max-width: 800px; margin: 0 auto;">
+                I'm Pankaj Kumar, a passionate video editor with <strong>5+ years of experience</strong> in creating engaging content. 
+                I specialize in video editing, AI-powered content creation, YouTube channel management, and visual storytelling. 
+                With expertise in multiple editing software and AI tools, I bring ideas to life through compelling videos.
+            </p>
+            <p style="text-align: center; margin-top: 20px; color: #666;">
+                📚 Education: BCA from PTU Punjab (2016-2018) | +2 Pass
+            </p>
+        </section>
+
+        <!-- SKILLS SECTION - अपने skills यहाँ add/edit करें -->
+        <section id="skills">
+            <h2>My Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>🎬 Video Editing Software</h3>
+                    <ul>
+                        <li>Adobe Premiere Pro (1+ year)</li>
+                        <li>Wondershare Filmora (4 years)</li>
+                        <li>Movavi Video Editor (4 years)</li>
+                        <li>HitFilm Express (4 years)</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>🎨 Creative Design</h3>
+                    <ul>
+                        <li>YouTube Thumbnail Design</li>
+                        <li>Visual Storytelling</li>
+                        <li>Smooth Transitions & Effects</li>
+                        <li>Color Grading</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>📱 Content Management</h3>
+                    <ul>
+                        <li>YouTube Channel Management</li>
+                        <li>SEO Titles & Descriptions</li>
+                        <li>Audience Engagement</li>
+                        <li>Content Strategy</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>🤖 AI Video Creation</h3>
+                    <ul>
+                        <li>Faceless Video Ads</li>
+                        <li>UGC AI Videos</li>
+                        <li>AI Animation</li>
+                        <li>Creative AI Content</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE SECTION - अपना experience यहाँ edit करें -->
+        <section id="experience">
+            <h2>Professional Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Video Editor - TECH ARCH SOFTWARE</h3>
+                    <div class="duration">1+ Year | Corporate Environment</div>
+                    <p>
+                        Worked professionally on diverse video projects in a corporate setting. Delivered high-quality video content 
+                        for clients, managed multiple projects simultaneously, and collaborated with teams to meet deadlines and 
+                        exceed client expectations.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Freelance Video Editor & Content Creator</h3>
+                    <div class="duration">4+ Years | Self-Employed</div>
+                    <p>
+                        Managed multiple YouTube channels, created engaging content, designed eye-catching thumbnails, 
+                        optimized videos for SEO, and built strong audience engagement through strategic content planning.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Basic Video Editing</h3>
+                    <div class="duration">1 Year | Adobe Premiere Pro</div>
+                    <p>
+                        Started my journey in video editing with Adobe Premiere Pro, learning fundamentals of editing, 
+                        transitions, effects, and creating engaging video content from scratch.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION - अपने YouTube channels की details यहाँ डालें -->
+        <section id="projects">
+            <h2>My Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <!-- यहाँ अपनी channel की thumbnail image का link डालें -->
+                    <img src="https://via.placeholder.com/400x200/667eea/ffffff?text=Flenco+Gamer" alt="Flenco Gamer">
+                    <div class="project-info">
+                        <h3>🎮 Flenco Gamer</h3>
+                        <p>
+                            Personal gaming channel where I handle complete content creation - video editing, 
+                            thumbnail design, titles, descriptions, and overall channel management.
+                        </p>
+                        <a href="https://youtube.com/@flencoz" target="_blank" class="project-link">View Channel →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <!-- यहाँ अपनी channel की thumbnail image का link डालें -->
+                    <img src="https://via.placeholder.com/400x200/764ba2/ffffff?text=Flynn+Gamer" alt="Flynn Gamer">
+                    <div class="project-info">
+                        <h3>🎯 Flynn Gamer</h3>
+                        <p>
+                            Contributed to channel growth through creative input on video titles, thumbnails, 
+                            descriptions, and scripting. Focused on content strategy and audience engagement.
+                        </p>
+                        <a href="https://youtube.com/@flynngamerz" target="_blank" class="project-link">View Channel →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <!-- यहाँ अपनी channel की thumbnail image का link डालें -->
+                    <img src="https://via.placeholder.com/400x200/f093fb/ffffff?text=Cr4zy+React" alt="Cr4zy React">
+                    <div class="project-info">
+                        <h3>😮 Cr4zy React</h3>
+                        <p>
+                            Reaction-based channel focused on trending and viral videos. Created eye-catching thumbnails, 
+                            handled video editing, and managed all channel activities.
+                        </p>
+                        <a href="https://youtube.com/@cr4zyreact" target="_blank" class="project-link">View Channel →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI TOOLS SECTION - अपने AI tools यहाँ add/edit करें -->
+        <section id="ai-tools">
+            <h2>AI Tools Expertise</h2>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 1.1rem;">
+                I leverage cutting-edge AI tools to create stunning videos and content:
+            </p>
+            <div class="ai-tools">
+                <div class="ai-tool-badge">Kling AI</div>
+                <div class="ai-tool-badge">Runway AI</div>
+                <div class="ai-tool-badge">Naano AI</div>
+                <div class="ai-tool-badge">Google Studio Flow AI</div>
+                <div class="ai-tool-badge">Wish AI</div>
+                <div class="ai-tool-badge">Google Veo (Video Tool)</div>
+                <div class="ai-tool-badge">UGC AI Video</div>
+                <div class="ai-tool-badge">AI Animation</div>
+                <div class="ai-tool-badge">Faceless Video Ads</div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION - अपना email और contact details यहाँ डालें -->
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 1.1rem;">
+                Ready to work together? Let's create something amazing!
+            </p>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" required placeholder="Tell me about your project..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+
+            <!-- अपनी contact details यहाँ add करें -->
+            <div style="text-align: center; margin-top: 40px;">
+                <p style="font-size: 1.2rem; margin-bottom: 15px;">
+                    📧 Email: <strong>your.email@example.com</strong> (यहाँ अपना email डालें)
+                </p>
+                <p style="font-size: 1.2rem;">
+                    📱 Phone: <strong>+91-XXXXXXXXXX</strong> (यहाँ अपना phone number डालें)
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER - अपने social media links यहाँ add करें -->
+    <footer>
+        <p>&copy; 2026 Pankaj Kumar. All Rights Reserved.</p>
+        <p style="margin-top: 10px;">Professional Video Editor | Content Creator | AI Enthusiast</p>
+        <div class="social-links">
+            <!-- अपने social media links यहाँ डालें -->
+            <a href="#" target="_blank" title="YouTube">📺</a>
+            <a href="#" target="_blank" title="Instagram">📷</a>
+            <a href="#" target="_blank" title="LinkedIn">💼</a>
+            <a href="#" target="_blank" title="Twitter">🐦</a>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Contact form submission - यहाँ अपना email handling logic add करें
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Form data collect करें
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // यहाँ आप अपना email service या backend API integrate कर सकते हैं
+            // Example: EmailJS, Formspree, या अपना custom backend
+            
+            alert('Thank you for your message! I will get back to you soon.');
+            this.reset();
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInDown 0.8s ease-out';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
